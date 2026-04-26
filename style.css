@@ -199,6 +199,19 @@ label:focus {
   background-color: #66cc99;
 }
 
+#custom-gpu {
+  background-color: #27ae60;
+  color: #ffffff;
+  padding: 0 10px;
+}
+
+#custom-updates {
+  background-color: #2980f0;
+  color: #ffffff;
+  padding: 0 10px;
+}
+
+
 #custom-media.custom-vlc {
   background-color: #ffa000;
 }

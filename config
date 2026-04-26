@@ -23,9 +23,11 @@
     "memory",
     "temperature",
     "keyboard-state",
-    "sway/language",
+    "hyprland/language",
     "tray",
     "custom/notification",
+    "custom/gpu",
+    "custom/updates",
     "clock"
   ],
   "keyboard-state": {
@@ -62,7 +64,9 @@
   },
   "clock": {
     "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-    "format-alt": "{:%Y-%m-%d}"
+    "format": "{:%H:%M:%S}",
+    "format-alt": "{:%Y-%m-%d}",
+    "interval": 1
   },
   "cpu": {
     "format": "{usage}% ",
@@ -92,24 +96,6 @@
       "",
       "",
       ""
-    ]
-  },
-  "battery": {
-    "states": {
-      "good": 80,
-      "warning": 30,
-      "critical": 15
-    },
-    "format": "{capacity}% {icon}",
-    "format-charging": "{capacity}% ",
-    "format-plugged": "{capacity}% ",
-    "format-alt": "{time} {icon}",
-    "format-icons": [
-      "",
-      "",
-      "",
-      "",
-      ""
     ]
   },
   "network": {
@@ -151,6 +137,19 @@
     "on-click": "playerctl -p spotify play-pause",
     "on-click-right": "killall spotify",
     "exec-if": "pgrep spotify"
+  },
+  "custom/gpu": {
+    "exec": "$HOME/.config/waybar/waybar-gpu.sh",
+    "interval": 5,
+    "format": "{} ",
+    "tooltip": false
+  },
+  "custom/updates": {
+    "exec": "$HOME/.config/waybar/waybar-updates.sh",
+    "interval": 1800,
+    "format": "{}",
+    "tooltip": "System updates (official + AUR)",
+    "on-click": "alacritty -e yay -Syu"
   },
   "custom/notification": {
     "tooltip": false,
