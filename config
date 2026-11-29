@@ -1,4 +1,3 @@
-// https://github.com/Alexays/Waybar/tree/master
 {
   // "layer": "top", // Waybar at top layer
   "position": "bottom", // Waybar position (top|bottom|left|right)
@@ -26,6 +25,7 @@
     "hyprland/language",
     "tray",
     "custom/notification",
+    "custom/ollama-model",
     "custom/gpu",
     "custom/updates",
     "clock"
@@ -40,7 +40,7 @@
     }
   },
   "sway/mode": {
-    "format": "<span style=\"italic\">{}</span>"
+    "format": "<span style='italic'>{}</span>"
   },
   "sway/scratchpad": {
     "format": "{icon} {count}",
@@ -170,5 +170,11 @@
     "on-click": "swaync-client -t -sw",
     "on-click-right": "swaync-client -d -sw",
     "escape": true
+  },
+  "custom/ollama-model": {
+    "exec": "$HOME/.config/waybar/ollama-model.sh",
+    "interval": 5,
+    "format": "{}",
+    "tooltip": "Current Ollama model"
   }
 }
